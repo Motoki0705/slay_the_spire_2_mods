@@ -29,7 +29,7 @@ flowchart LR
 
 左は0.2.0・対象ゲーム版の分離した検証環境で撮影した操作案内、右は同版の選択動画の実録です。[操作画面の記録](../validation/media/install-v02/README.md) / [５人の画像・実録](../validation/media/motion-v02-runtime/README.md)。元のSteamディレクトリへの配置は確認済みですが、そのディレクトリからの起動確認とは分けています。
 
-**MODを使うと、通常プレイとは別の進行領域になります。** 通常側の進行・キャラ解放・統計は自動で移りません。キャラが未解放に見えても、元データを消したわけではありません。ゲームのMOD設定で全MODを無効にして再起動すると通常側へ戻ります。このMODの外観設定だけをオフにしても、保存先は切り替わりません。
+**MODを使うと、通常プレイとは別の進行領域になります。** キャラが未解放・アセンション0に見えても、元データは消えていません。通常側の進行をMOD側へ移すには、下の[MOD用の保存領域と進行の引継ぎ](#mod用の保存領域と進行の引継ぎ)を使います。ゲームのMOD設定で全MODを無効にして再起動すると、通常側へ戻ります。このMODの外観設定だけをオフにしても、保存先は切り替わりません。
 
 ## 初めて導入する
 
@@ -105,6 +105,41 @@ Slay the Spire 2/
 
 設定は生成物に入るため、JSONを編集するだけでは反映されません。新しい出力先へ再生成・再導入してからゲームを再起動します。
 
+## MOD用の保存領域と進行の引継ぎ
+
+この節はPop Spire Women専用ではありません。Pop Spire Stampsなど、どのMODを有効にした場合も同じです。
+
+**なぜ初期化されたように見えるのか。** ゲーム（v0.115.0で確認）は、MODを1つでも読み込むと `%APPDATA%\SlayTheSpire2\steam\<SteamID>\modded\` 以下の別の進行を使います。アセンション・キャラ解放・タイムライン・履歴はこちらに入ります。初めてMODを使う起動ではゲームが通常側の進行を1回だけコピーしますが、以前の版でMODを使ったことがあり、`modded` が既にある場合はコピーされません。MODの外観設定だけをオフにしても、保存先は戻りません。
+
+**引継ぎの手順。** リポジトリの `tools/progress/carryover.py` を使います（Python 3）。通常側の進行は読むだけで、書き換えません。動作確認はWSLの `python3` で行いました（WSLでは `--user-dir /mnt/c/Users/<Windowsユーザー名>/AppData/Roaming/SlayTheSpire2`）。下のWindowsの `py -3` の例は同じ引数の書き方ですが、Windows上での直接実行は未確認です。
+
+1. ゲームを終了し、Steamも終了します（Steam Cloudの同期中に書き換えないため。実行中なら拒否します）。
+2. 確認だけを行います。何も書きません。
+
+   ```powershell
+   py -3 tools/progress/carryover.py plan --user-dir "$env:APPDATA\SlayTheSpire2"
+   ```
+
+   `normal` と `modded` の要約（キャラ別の到達アセンション・解放済みエポック数など）と、予定の操作が表示されます。`BLOCKED:` が出た場合は書き込めません。表示された理由に従います（例：MODを有効にして一度起動・終了してから再実行する）。`NOT MERGED:` は、版の違いでMOD側から持ち込めない値です。内容を確認し、受け入れる場合だけ `--accept-regressions` を付けます。
+3. 適用します。バックアップ先は保存フォルダーの外を指定します。
+
+   ```powershell
+   py -3 tools/progress/carryover.py apply --user-dir "$env:APPDATA\SlayTheSpire2" --backup-root "$env:USERPROFILE\Documents\SlayTheSpire2-progress-backups" --execute
+   ```
+
+   先に `modded` 全体を日時付きのフォルダーへ複製し、照合してから書きます。表示された `backup:` の場所を控えてください。
+4. MODを有効にしてゲームを起動し、キャラ選択でアセンションと解放状態を確認します。
+
+**何が変わるか。** MOD側の `progress.save` を、通常側の進行とMOD側の進行のうち進んでいる方へ揃えます。通常側の履歴（`history/*.run`）のうち、MOD側にないものを追加します。MOD側で進めたぶんは減らしません。進行中のラン（`current_run*.save`）・共有の設定（`settings.save`）・通常側は変更しません。もう一度実行しても、変化がなければ何もしません。MODを入れたまま遊んだあとに通常側も遊んだ場合は、再実行するとその差分を取り込みます。MOD側の進行は通常側へは戻りません。
+
+**元に戻す。** ゲームとSteamを終了し、適用時に表示されたバックアップを指定します。
+
+```powershell
+py -3 tools/progress/carryover.py restore --user-dir "$env:APPDATA\SlayTheSpire2" --backup "<表示された backup: のフォルダー>" --execute
+```
+
+適用後にMOD側でさらに遊んでいた場合、`restore` は止まります。その場合は `--force` を付けると、現状を別のバックアップへ退避したうえで戻します。仕組みと制約は [開発者向けの記録](../development/progress-carryover.md) にあります。
+
 ## 削除する・通常プレイへ戻る
 
 ゲームを終了してから、ソースのルートで実行します。
@@ -125,7 +160,7 @@ py -3 scripts/build_pck_mod.py uninstall --mods-dir (Join-Path $pswGame 'mods')
 | MOD一覧に出ない | 実際に起動するゲームの `mods/PopSpireWomen/` にPCKとmanifestがあるか。フォルダーが二重になっていないか |
 | チェックを入れても元の姿 | ゲームを完全に終了して再起動したか。他の外観MODとの競合がないか |
 | 選択画面が静止画 | `ReducedMotion` 設定を確認。動画が読めない場合も静止画に戻る設計 |
-| キャラや進行が消えたように見える | MOD用と通常用の保存先が別。全MODを無効化して再起動し、通常側を確認 |
+| キャラや進行が消えたように見える | MOD用と通常用の保存先が別。[進行の引継ぎ](#mod用の保存領域と進行の引継ぎ)を使うか、全MODを無効化して再起動し通常側を確認 |
 | ゲームのhash／版が一致しない | 対象版と異なるため生成・導入を停止した状態。版のpinだけを書き換えず、対応版を待つ |
 | installerが既存ファイルを拒否する | 編集済み・未管理の同名MODを上書きしないための確認。`psw-install.receipt` を消して回避せず、旧版の手順とフォルダー内容を確認 |
 
