@@ -1,0 +1,12 @@
+{
+  "id": "PopSpireStamps",
+  "name": "Pop Spire Stamps",
+  "author": "Motoki0705",
+  "description": "Hold Alt on the map to pick one of six LINE-style stamps; it is drawn with the game's own map drawing, so co-op partners see it in your colour without the mod.",
+  "version": "0.1.0",
+  "min_game_version": "0.115.0",
+  "has_pck": true,
+  "has_dll": false,
+  "dependencies": [],
+  "affects_gameplay": false
+}

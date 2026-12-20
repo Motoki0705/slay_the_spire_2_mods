@@ -1,0 +1,11 @@
+{
+  "SchemaVersion": 1,
+  "Enabled": true,
+  "TriggerKey": "Alt",
+  "StampSize": 140,
+  "WheelRadius": 132,
+  "DeadZone": 26,
+  "StrokesPerFrame": 3,
+  "MaxQueuedStamps": 4,
+  "MinPointStep": 1.5
+}

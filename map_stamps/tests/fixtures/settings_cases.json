@@ -1,0 +1,17 @@
+[
+  {"name": "empty uses defaults", "data": {}, "ok": true},
+  {"name": "example", "data": {"SchemaVersion": 1, "Enabled": true, "TriggerKey": "Alt", "StampSize": 140, "WheelRadius": 132, "DeadZone": 26, "StrokesPerFrame": 3, "MaxQueuedStamps": 4, "MinPointStep": 1.5}, "ok": true},
+  {"name": "right alt", "data": {"TriggerKey": "RightAlt"}, "ok": true},
+  {"name": "letter key", "data": {"TriggerKey": "G"}, "ok": true},
+  {"name": "disabled", "data": {"Enabled": false}, "ok": true},
+  {"name": "not an object", "data": [1, 2], "ok": false},
+  {"name": "unknown key", "data": {"Colour": "red"}, "ok": false},
+  {"name": "bad schema", "data": {"SchemaVersion": 2}, "ok": false},
+  {"name": "bool as number", "data": {"StampSize": true}, "ok": false},
+  {"name": "string as bool", "data": {"Enabled": "yes"}, "ok": false},
+  {"name": "too small", "data": {"StampSize": 20}, "ok": false},
+  {"name": "too large", "data": {"StampSize": 1000}, "ok": false},
+  {"name": "fractional int", "data": {"StrokesPerFrame": 2.5}, "ok": false},
+  {"name": "taken key V", "data": {"TriggerKey": "V"}, "ok": false},
+  {"name": "dead zone too large", "data": {"WheelRadius": 80, "DeadZone": 45}, "ok": false}
+]

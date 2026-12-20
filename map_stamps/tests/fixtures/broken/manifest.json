@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "stamps": [
+  {
+   "id": "maru",
+   "file": "maru.json",
+   "slot": 0
+  },
+  {
+   "id": "oni",
+   "file": "oni.json",
+   "slot": 1
+  },
+  {
+   "id": "boss",
+   "file": "boss.json",
+   "slot": 2
+  },
+  {
+   "id": "hatena",
+   "file": "hatena.json",
+   "slot": 3
+  },
+  {
+   "id": "oko",
+   "file": "oko.json",
+   "slot": 4
+  },
+  {
+   "id": "heart",
+   "file": "heart.json",
+   "slot": 5
+  },
+  {
+   "id": "maru2",
+   "file": "maru.json",
+   "slot": 0
+  }
+ ]
+}
