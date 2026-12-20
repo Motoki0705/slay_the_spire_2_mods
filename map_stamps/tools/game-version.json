@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version": "v0.115.0",
+  "build": "5b7e59a8",
+  "files": {
+    "release_info.json": "6f51c48db6707250fccc0f7021dbd9b8175e2a4e80f298cb21b98f6549f08cf9",
+    "SlayTheSpire2.exe": "8602c26bffd2937e3841835fd8360ef8e974624a543e05977229fd3d062be231",
+    "SlayTheSpire2.pck": "ece1c4fc499c23d9cec69daa54d91be70392bdb3508aaebdb4585e1a8b2d6b8c",
+    "data_sts2_windows_x86_64/sts2.dll": "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0"
+  },
+  "scaffolds": {
+    "scenes/screens/map/map_screen.tscn": "ed5075042394283cd80fb6340fee04787eb8f86d13a294894d2145930f38fb71"
+  }
+}
