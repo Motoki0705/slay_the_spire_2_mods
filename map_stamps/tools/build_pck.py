@@ -64,7 +64,7 @@ def digest(path) -> str:
 
 
 def write_json(path, value) -> None:
-    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def no_symlinks(path) -> Path:
@@ -259,7 +259,7 @@ def run_godot(godot, project: Path, arguments, log: Path) -> str:
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=180)
     except subprocess.TimeoutExpired as error:
         raise BuildError(f"Godot timed out ({log.name})") from error
-    log.write_text(result.stdout, encoding="utf-8")
+    log.write_text(result.stdout, encoding="utf-8", newline="\n")
     if result.returncode or "SCRIPT ERROR" in result.stdout or "Parse Error" in result.stdout:
         raise BuildError(f"Godot failed; see {log}:\n{result.stdout[-3000:]}")
     return result.stdout
@@ -301,7 +301,7 @@ def build(args):
         result.mkdir()
         stage = workspace / "stage"
         (stage / PREFIX).mkdir(parents=True)
-        (stage / "project.godot").write_text('config_version=5\n[application]\nconfig/name="pss-build"\n', encoding="utf-8")
+        (stage / "project.godot").write_text('config_version=5\n[application]\nconfig/name="pss-build"\n', encoding="utf-8", newline="\n")
         files = {}
         for name in RUNTIME:
             files[PREFIX + "runtime/" + name] = MOD_ROOT / "runtime" / name
@@ -327,7 +327,7 @@ def build(args):
         for name, text in generated.items():
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8")
+            target.write_text(text, encoding="utf-8", newline="\n")
             staged[name] = target
         shutil.copyfile(HERE / "pss_check.gd", stage / "pss_check.gd")
         run_godot(godot, stage, ["--script", "res://pss_check.gd", "--", "stage", result / "stage-check.json"], result / "stage-check.log")
@@ -337,14 +337,14 @@ def build(args):
         package = result / MOD_ID
         package.mkdir()
         write_json(package / (MOD_ID + ".json"), loader_manifest(args.manifest))
-        (package / "LOCAL_ONLY.txt").write_text(LOCAL_NOTICE, encoding="utf-8")
+        (package / "LOCAL_ONLY.txt").write_text(LOCAL_NOTICE, encoding="utf-8", newline="\n")
         pck = package / (MOD_ID + ".pck")
         run_godot(godot, stage, ["--script", "res://pack.gd", "--", file_map, pck], result / "pack.log")
         hashes = {name: digest(path) for name, path in sorted(staged.items())}
         verify_pack(pck, hashes)
         host = workspace / "readback"
         host.mkdir()
-        (host / "project.godot").write_text('config_version=5\n[application]\nconfig/name="pss-readback"\n', encoding="utf-8")
+        (host / "project.godot").write_text('config_version=5\n[application]\nconfig/name="pss-readback"\n', encoding="utf-8", newline="\n")
         shutil.copyfile(HERE / "pss_check.gd", host / "pss_check.gd")
         run_godot(godot, host, ["--script", "res://pss_check.gd", "--", "pck", pck, result / "pck-check.json"], result / "pck-check.log")
         check = json.loads((result / "pck-check.json").read_text(encoding="utf-8"))
