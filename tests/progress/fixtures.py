@@ -52,7 +52,6 @@ def nested_character(cid: str, ascension: int = 0, wins: int = 0, losses: int = 
         "preferred_ascension": ascension,
         "playtime": 100 * (wins + losses),
         "standard_stats": mode,
-        "standard_stats_multiplayer": None,
     }
 
 

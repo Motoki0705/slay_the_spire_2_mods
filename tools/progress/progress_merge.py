@@ -122,7 +122,9 @@ CHARACTER_COMMON_TYPES: dict[str, tuple[type, ...]] = {
     "playtime": (int,),
     **DREAD_FIELDS,
 }
-CHARACTER_NESTED_TYPES = {**CHARACTER_COMMON_TYPES, **{name: (dict, type(None)) for name in MODE_FIELDS}}
+# v0.115.0 ProgressState.ClampCharacterModeStatsFields dereferences every mode object that is present,
+# so a null mode crashes the game at start-up (seen in the isolated QA run). Absent is fine, null is not.
+CHARACTER_NESTED_TYPES = {**CHARACTER_COMMON_TYPES, **{name: (dict,) for name in MODE_FIELDS}}
 CHARACTER_FLAT_TYPES = {**CHARACTER_COMMON_TYPES, **MODE_TYPES}
 
 # EpochState (v0.115.0): None=0, NoSlot=1, NotObtained=2, ObtainedNoSlot=3, Obtained=4, Revealed=5.

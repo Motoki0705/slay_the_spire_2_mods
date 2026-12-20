@@ -55,6 +55,10 @@ class ValidationTests(unittest.TestCase):
         doc["character_stats"][0]["total_wins"] = 3  # flat counter in a nested (27) document
         with self.assertRaises(pm.ProgressFormatError):
             pm.validate_progress(doc)
+        doc = progress(schema=27)
+        doc["character_stats"][0]["standard_stats_multiplayer"] = None  # the game crashes on a null mode
+        with self.assertRaises(pm.ProgressFormatError):
+            pm.validate_progress(doc)
         doc = progress(schema=25)
         doc["character_stats"][0]["standard_stats"] = None  # nested field in a flat document
         with self.assertRaises(pm.ProgressFormatError):
