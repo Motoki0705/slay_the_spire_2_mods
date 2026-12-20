@@ -25,7 +25,7 @@
 | (3) 連打・フォーカス・誤作動 | 隔離コピーで実操作（一部OS入力） | 1フレーム間隔の5連続を含む8回：確定8・描画8・捨て0。**OS入力のAlt+Tab** でホイールが「focus lost」で閉じ、線は増えない（43本のまま）。Alt以外のキーで取り消し、その後のAltの離しで描かない。羽ペン（描画モード）中も押せて、モードは1のまま戻る。**OS入力で手描きの線を引いている途中のAlt** では開かない（手描きの線は1本増える）。文字入力欄にフォーカスがあるとAltで開かない | 文字入力は、ゲーム内のチャット欄の代わりにハーネスが置いたLineEditで確認した |
 | (4) Pop Spire Women 0.2.0 と併用 | 隔離コピーで実操作 | 2つのMODが読み込まれ（`Loaded 2 mods`）、PSWの女性Ironcladが戦闘・休憩所に出た状態でスタンプが描ける。2つのPCKが上書きする資源は重ならない（PSWは364件、Stampsは21件、共通0件） | PSW 0.2.0 は v0.107.1 向け。v0.115.0 では `NIroncladVfx.OnClearVfx` などのNullReferenceExceptionが114回ログに出た（Stamps単独のログでは0回）。PSW側の互換確認が別に必要 |
 | (5) 協力プレイ（片側だけMOD） | 隔離コピー2つで実操作（ENetローカル） | ホストだけMODあり。参加時に「ゲーム内容に影響しないMODの差」として許可された。ホストの3スタンプ → クライアントに53本・606点が同一に届き、色はホストの色（Silentの緑 `2f6729`）、座標の差は最大0.09px。連続8スタンプでも128本・1494点が欠けずに届いた。ホストの消去でクライアント側も消えた | **Steam経由（P2P）の接続は未確認。** 2つのコピーは同じPCのlocalhostで、遅延・損失のある回線ではない |
-| (6) 配布 | 自動テスト＋隔離コピーで導入 | `dist/PopSpireStamps-0.1.0-source.zip`（42ファイル、ゲームの資源なし）と `dist/PopSpireStamps-0.1.0-local.zip`（再配布不可）を生成。隔離コピーの `mods` へ `install` → 起動 → 有効化で動作。受領書のないフォルダーには触れない | Windows版PythonとGodotでのソースZIPからのbuildは、本文末の「未確認」を参照。ユーザーの実ゲームの `mods` へは入れていない |
+| (6) 配布 | 自動テスト＋隔離コピーで導入 | `dist/PopSpireStamps-0.1.0-source.zip`（42ファイル、ゲームの資源なし）と `dist/PopSpireStamps-0.1.0-local.zip`（再配布不可）を生成。隔離コピーの `mods` へ `install` → 起動 → 有効化で動作。受領書のないフォルダーには触れない。ソースZIPを展開し、Windows版Python 3.11＋公式Windows版Godot 4.5.1（SHA-512一致を確認）で `build`・`verify` したPCKは、WSLでのbuildとbyte単位で同一（sha256 `4c575444…`） | ユーザーの実ゲームの `mods` へは入れていない |
 
 ## 自動テスト
 
@@ -63,6 +63,5 @@
 - Steam P2Pでの協力プレイ、回線の損失・遅延がある環境。
 - ボス撃破による自然なAct移行、商人の部屋からのマップ。
 - ユーザーの実ゲームフォルダーの `mods` への導入と、そこからの起動（親の判断で行う）。
-- Windows版Python＋Windows版Godotでの、ソースZIPからの `build`（WSLのLinux版Godotでは成功。Windowsの実行は、検証中にWSLからWindowsプログラムを起動できなくなったため未完了）。
 - 通常の既定レンダラーでの表示（検証は `gl_compatibility`）。
 - 他のMOD（Pop Spire Women以外）が `scenes/screens/map/map_screen.tscn` を上書きする場合は、後に読まれた側だけが効く。
