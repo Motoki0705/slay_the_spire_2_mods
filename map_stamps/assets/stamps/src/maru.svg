@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- まる / Defect. Stroke-only source for map stamp schema 1.
+     viewBox centre = origin (where Alt was pressed); half-width 100 = 1.0; y down.
+     Each sub-path is one pen stroke; document order is drawing order. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="512" height="512"
+     data-stamp-id="maru" data-label-ja="まる" data-meaning-ja="いいね・OK・ここ行こう"
+     data-character="defect" data-slot="0">
+  <title>まる — Defect: arms joined overhead into a big ring, small ring on the chest core</title>
+  <g data-export="false" fill="none" stroke="#d0d0d0" stroke-width="0.6">
+    <circle cx="0" cy="0" r="100"/>
+    <path d="M -100 0 H 100 M 0 -100 V 100"/>
+  </g>
+  <g fill="none" stroke="#202020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1 symbol: the two arms make one big ○ over the head (outer, then inner edge) -->
+    <path data-part="symbol" d="M -46 34 A 74 74 0 1 1 46 34"/>
+    <path data-part="symbol" d="M -36.2 21.3 A 58 58 0 1 1 36.2 21.3"/>
+    <!-- hands meet at the top; mechanical elbow joints -->
+    <path data-part="symbol" d="M 0 -82 V -97"/>
+    <path data-part="symbol" d="M -55.2 -41.9 L -70.4 -46.9"/>
+    <path data-part="symbol" d="M 55.2 -41.9 L 70.4 -46.9"/>
+    <!-- 2 face outline (hair covers the top) -->
+    <path data-part="face" d="M -38 8 C -34 30 -18 42 0 42 C 18 42 34 30 38 8"/>
+    <!-- 3 eyes ^ ^ and an open happy mouth -->
+    <path data-part="eyes" d="M -25 6 Q -17 -6 -9 6"/>
+    <path data-part="eyes" d="M 9 6 Q 17 -6 25 6"/>
+    <path data-part="mouth" d="M -10 17 L 10 17 Q 9 31 0 31 Q -9 31 -10 17 Z"/>
+    <!-- 4 character: short wavy bob, side-swept fringe, lens hair clip -->
+    <path data-part="hair" d="M -48 14 Q -42 16 -40 10 C -50 -8 -48 -34 -28 -46 C -10 -56 18 -54 34 -40 C 48 -28 50 -8 40 10 Q 42 16 48 14"/>
+    <path data-part="hair" d="M -40 -6 C -30 -26 -10 -34 4 -24 C 12 -34 30 -30 40 -8"/>
+    <path data-part="emblem" d="M -26 -36 A 7 7 0 1 1 -26.01 -36"/>
+    <!-- 5 body: scarf, torso, hem, chest core ○ -->
+    <path data-part="body" d="M -28 40 Q 0 56 28 40"/>
+    <path data-part="body" d="M -46 34 C -38 42 -28 48 -26 58 C -24 68 -30 76 -34 88"/>
+    <path data-part="body" d="M 46 34 C 38 42 28 48 26 58 C 24 68 30 76 34 88"/>
+    <path data-part="body" d="M -34 88 Q 0 96 34 88"/>
+    <path data-part="emblem" d="M 0 59 A 9 9 0 1 1 -0.01 59"/>
+  </g>
+</svg>
