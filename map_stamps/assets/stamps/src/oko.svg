@@ -12,10 +12,10 @@
   </g>
   <g fill="none" stroke="#202020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <!-- 1 symbol: big anger mark -->
-    <path data-part="symbol" d="M 54 -86 Q 54 -64 32 -64"/>
-    <path data-part="symbol" d="M 64 -86 Q 64 -64 86 -64"/>
-    <path data-part="symbol" d="M 32 -54 Q 54 -54 54 -32"/>
-    <path data-part="symbol" d="M 86 -54 Q 64 -54 64 -32"/>
+    <path data-part="symbol" d="M 54 -92 Q 54 -64 26 -64"/>
+    <path data-part="symbol" d="M 66 -92 Q 66 -64 94 -64"/>
+    <path data-part="symbol" d="M 26 -52 Q 54 -52 54 -24"/>
+    <path data-part="symbol" d="M 94 -52 Q 66 -52 66 -24"/>
     <!-- 2 the fist: four finger bones pinched at the joint (thumb hides the ends of the first two) -->
     <path data-part="fist" d="M -62 36 V 12 Q -58 8 -62 4 V -8 Q -62 -18 -52 -18 H -48 Q -38 -18 -38 -8 V 4 Q -42 8 -38 12 V 39"/>
     <path data-part="fist" d="M -35 39.3 V 6 Q -31 2 -35 -2 V -14 Q -35 -24 -25 -24 H -21 Q -11 -24 -11 -14 V -2 Q -15 2 -11 6 V 42.5"/>

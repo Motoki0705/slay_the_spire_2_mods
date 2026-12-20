@@ -153,7 +153,9 @@ def map_background(size: tuple[int, int], seed: int = 7) -> Image.Image:
     W, H = size
     rng = random.Random(seed)
     base = Image.new("RGB", size, (214, 196, 156))
-    noise = Image.effect_noise(size, 22).convert("RGB")
+    small = (max(1, W // 2), max(1, H // 2))
+    grain = bytes(min(255, max(0, int(rng.gauss(128, 22)))) for _ in range(small[0] * small[1]))
+    noise = Image.frombytes("L", small, grain).resize(size, Image.BILINEAR).convert("RGB")
     base = Image.blend(base, ImageChops.multiply(base, noise), 0.22)
     vignette = Image.new("L", size, 0)
     vd = ImageDraw.Draw(vignette)
@@ -270,7 +272,7 @@ def render_sheet(docs: list[dict], title: str, notes: list[str] | None = None) -
     placements = []
     for i, doc in enumerate(docs):
         for j, size in enumerate((140, 90)):
-            px = 110 + i * 300 + (j * 140) + rng.uniform(-20, 20)
+            px = 100 + i * 296 + (j * 120) + rng.uniform(-20, 20)
             py = 140 + j * 230 + rng.uniform(-30, 30)
             placements.append((doc, size, (px, py), colors[(i + j) % len(colors)], 4.5 if j == 0 else 3.5))
     for doc, size, (px, py), color, width in placements:

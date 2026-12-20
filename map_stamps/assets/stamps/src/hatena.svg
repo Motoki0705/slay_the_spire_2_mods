@@ -5,30 +5,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="512" height="512"
      data-stamp-id="hatena" data-label-ja="はてな" data-meaning-ja="ここ何？・どうする？"
      data-character="silent" data-slot="3">
-  <title>はてな — Silent: hooded head tilted, finger to the lips, a big ? overhead</title>
+  <title>はてな — Silent: hooded head tilted, blank stare, a big ? overhead</title>
   <g data-export="false" fill="none" stroke="#d0d0d0" stroke-width="0.6">
     <circle cx="0" cy="0" r="100"/>
     <path d="M -100 0 H 100 M 0 -100 V 100"/>
   </g>
   <g fill="none" stroke="#202020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 0)">
     <!-- 1 symbol: big question mark -->
-    <path data-part="symbol" d="M 26 -70 C 24 -94 80 -100 82 -70 C 84 -48 56 -50 56 -24"/>
-    <circle data-part="symbol" cx="56" cy="-8" r="4.5"/>
+    <path data-part="symbol" d="M 22 -68 C 20 -98 86 -102 86 -66 C 86 -42 56 -46 56 -18"/>
+    <circle data-part="symbol" cx="56" cy="-1" r="5"/>
     <g transform="rotate(-16 -16 52)">
       <!-- 2 hood (outer) with the pointed tip, and the face opening -->
       <path data-part="face" d="M -58 52 C -66 14 -52 -26 -16 -34 C 2 -38 20 -44 34 -52 C 30 -34 36 -10 32 16 C 30 34 26 46 22 52"/>
       <path data-part="face" d="M -46 44 C -52 8 -38 -16 -14 -16 C 10 -16 24 4 20 40 C 14 56 -36 58 -46 44 Z"/>
       <!-- 3 blank round eyes, small mouth -->
-      <path data-part="eyes" d="M -27 16 V 24"/>
-      <path data-part="eyes" d="M -3 16 V 24"/>
-      <path data-part="mouth" d="M -18 36 Q -15 38 -12 36"/>
+      <path data-part="eyes" d="M -28 14 V 25"/>
+      <path data-part="eyes" d="M -4 14 V 25"/>
+      <path data-part="mouth" d="M -19 37 Q -16 34 -13 37"/>
       <!-- 4 character: white fringe under the hood -->
       <path data-part="hair" d="M -42 10 C -36 -4 -26 -10 -18 -12 M -30 4 C -24 -6 -14 -10 -6 -10 M -10 2 C -4 -6 6 -8 14 -2"/>
-      <!-- 5 index finger to the lips; little fist under the chin -->
-      <path data-part="hand" d="M -12 49 V 40 Q -12 36 -9 36 Q -6 36 -6 40 V 50"/>
     </g>
-    <!-- cloak with a ragged hem (body stays upright while the head tilts) -->
-    <path data-part="hand" d="M -14 66 C -22 64 -24 54 -18 52 C -10 48 2 50 4 56 C 6 62 0 68 -6 68"/>
-    <path data-part="body" d="M -50 66 C -58 74 -62 84 -64 92 L -52 86 L -42 94 L -30 86 L -18 94 L -6 86 L 6 94 L 18 86 L 30 92 C 30 80 26 68 18 62"/>
+    <!-- cloak with a ragged hem, starting where the tilted hood ends (body stays upright) -->
+    <path data-part="body" d="M -56.4 63.6 C -60 74 -62 84 -64 92 L -52 86 L -42 94 L -30 86 L -18 94 L -6 86 L 6 94 L 18 86 L 30 92 C 30 76 26 56 20.5 41.5"/>
   </g>
 </svg>

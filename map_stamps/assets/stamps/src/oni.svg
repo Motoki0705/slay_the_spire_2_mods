@@ -5,7 +5,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="512" height="512"
      data-stamp-id="oni" data-label-ja="鬼" data-meaning-ja="ここ強いのいるぞ（エリート注意）"
      data-character="ironclad" data-slot="1">
-  <title>鬼 — Ironclad in Demon Form: big horns, fanged smirk, claw raised</title>
+  <title>鬼 — Ironclad in Demon Form: big horns, sly fanged smirk, both claws up ("gao")</title>
   <g data-export="false" fill="none" stroke="#d0d0d0" stroke-width="0.6">
     <circle cx="0" cy="0" r="100"/>
     <path d="M -100 0 H 100 M 0 -100 V 100"/>
@@ -17,18 +17,16 @@
     <path data-part="symbol" d="M -43.5 -62 Q -36 -60 -30 -55 M 43.5 -62 Q 36 -60 30 -55"/>
     <!-- 2 face outline -->
     <path data-part="face" d="M -44 6 C -44 34 -26 56 0 56 C 26 56 44 34 44 6"/>
-    <!-- 3 fierce brows, smug eyes, grin with fangs -->
-    <path data-part="eyes" d="M -32 2 L -12 10"/>
-    <path data-part="eyes" d="M 12 10 L 32 2"/>
-    <path data-part="eyes" d="M -30 18 Q -21 12 -12 18"/>
-    <path data-part="eyes" d="M 12 18 Q 21 12 30 18"/>
-    <path data-part="mouth" d="M -24 30 Q 0 46 26 26"/>
-    <path data-part="mouth" d="M -14 35 L -10 46 L -6 38"/>
-    <path data-part="mouth" d="M 8 37 L 12 47 L 16 34"/>
+    <!-- 3 sly narrowed eyes, lopsided grin with two fangs -->
+    <path data-part="eyes" d="M -32 8 L -11 15 Q -20 21 -29 14"/>
+    <path data-part="eyes" d="M 32 8 L 11 15 Q 20 21 29 14"/>
+    <path data-part="mouth" d="M -24 30 Q 2 44 28 24"/>
+    <path data-part="mouth" d="M -14 34.5 L -9 48 L -4 37.6"/>
+    <path data-part="mouth" d="M 9 37.2 L 14 50 L 18 33.3"/>
     <!-- 4 character: short spiky silver hair -->
     <path data-part="hair" d="M -44 10 C -52 -10 -48 -30 -36 -38 C -20 -50 20 -50 36 -38 C 48 -30 52 -10 44 10"/>
-    <path data-part="hair" d="M -40 -4 L -32 -22 L -24 -6 L -14 -26 L -6 -6 L 4 -28 L 12 -8 L 22 -24 L 28 -8 L 40 -18"/>
-    <!-- 5 body: pauldrons, chest, raised claw ("gao") -->
+    <path data-part="hair" d="M -42 0 L -30 -24 L -18 -4 L -2 -30 L 10 -6 L 24 -26 L 42 -2"/>
+    <!-- 5 body: pauldrons, chest, both claws raised ("gao") -->
     <path data-part="body" d="M -20 56 C -34 56 -50 62 -52 76 C -52 84 -44 88 -36 86"/>
     <path data-part="body" d="M 20 56 C 34 56 50 62 52 76 C 52 84 44 88 36 86"/>
     <path data-part="body" d="M -32 86 L -30 98 M 30 86 L 28 98"/>

@@ -5,38 +5,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="512" height="512"
      data-stamp-id="heart" data-label-ja="ハート" data-meaning-ja="好き・ありがとう・ナイス"
      data-character="necrobinder" data-slot="5">
-  <title>ハート — Necrobinder holds Osty and they make one heart: her right hand is the left half, Osty's bony left hand the right half</title>
+  <title>ハート — Necrobinder and Osty make one heart together: her right hand is the left half, Osty (a bony left hand) the right half</title>
   <g data-export="false" fill="none" stroke="#d0d0d0" stroke-width="0.6">
     <circle cx="0" cy="0" r="100"/>
     <path d="M -100 0 H 100 M 0 -100 V 100"/>
   </g>
   <g fill="none" stroke="#202020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <!-- 1 symbol: the heart — left half is her hand, right half is Osty -->
+    <!-- 1 symbol: one heart made by two hands — left half her smooth right hand,
+         right half Osty's bony left hand as a chain of finger bones -->
     <path data-part="symbol" d="M 0 -6 C -12 -30 -64 -30 -64 8 C -62 38 -28 64 0 94"/>
-    <!-- right half: Osty's curled finger and thumb bones, segment by segment -->
-    <path data-part="symbol" d="M 0 -6 C 3.6 -13.2 10.8 -18.2 19.1 -20.7"/>
-    <path data-part="symbol" d="M 24.2 -21.9 C 34 -23.6 44.7 -21.9 52.4 -16.3"/>
-    <path data-part="symbol" d="M 56.3 -13 C 61 -8.1 64 -1.1 64 8"/>
-    <path data-part="symbol" d="M 63.5 12.5 C 61.4 24.6 54.2 36.2 44.6 47.6"/>
-    <path data-part="symbol" d="M 40.3 52.7 C 28.3 66.1 13.4 79.6 0 94"/>
-    <!-- finger creases on her half -->
-    <path data-part="symbol" d="M -20 -14 Q -22 -8 -18 -2 M -38 -14 Q -38 -6 -32 0"/>
+    <path data-part="symbol" d="M 4.1 -6.1 L 5.2 -7.7 L 6.4 -9.2 L 7.7 -10.5 L 9.2 -11.8 L 10.8 -13.0 L 12.5 -14.1 L 14.3 -15.1 L 16.1 -15.9 L 18.1 -16.7 L 20.2 -17.4 A 3.5 3.5 0 0 0 18.0 -24.1 L 15.7 -23.3 L 13.4 -22.4 L 11.1 -21.3 L 8.9 -20.1 L 6.8 -18.7 L 4.8 -17.3 L 3.0 -15.6 L 1.2 -13.9 L -0.4 -12.0 L -1.7 -10.1 A 3.5 3.5 0 0 0 4.1 -6.1 Z"/>
+    <path data-part="symbol" d="M 26.3 -18.7 L 29.8 -19.0 L 33.2 -19.0 L 36.6 -18.7 L 39.8 -18.1 L 43.0 -17.2 L 46.0 -16.0 L 48.8 -14.5 L 51.3 -12.8 L 53.6 -10.7 L 55.8 -8.1 A 3.5 3.5 0 0 0 61.2 -12.6 L 58.7 -15.5 L 55.7 -18.2 L 52.4 -20.5 L 48.9 -22.4 L 45.2 -23.9 L 41.4 -24.9 L 37.5 -25.7 L 33.5 -26.0 L 29.5 -26.0 L 25.7 -25.7 A 3.5 3.5 0 0 0 26.3 -18.7 Z"/>
+    <path data-part="symbol" d="M 58.6 -3.0 L 59.7 0.6 L 60.3 4.4 L 60.5 8.4 L 60.0 11.7 L 59.3 15.1 L 58.3 18.6 L 57.0 22.0 L 55.5 25.4 L 53.7 28.8 L 51.6 32.3 A 3.5 3.5 0 0 0 57.6 35.9 L 59.8 32.3 L 61.8 28.5 L 63.5 24.7 L 64.9 20.8 L 66.1 16.9 L 66.9 12.9 L 67.5 8.7 L 67.3 3.7 L 66.5 -1.0 L 65.3 -5.1 A 3.5 3.5 0 0 0 58.6 -3.0 Z"/>
+    <path data-part="symbol" d="M 47.2 38.8 L 43.4 43.7 L 39.3 48.5 L 34.9 53.4 L 30.2 58.3 L 25.4 63.3 L 20.4 68.3 L 15.4 73.3 L 10.2 78.4 L 5.1 83.6 L 0.0 88.9 A 3.5 3.5 0 0 0 5.1 93.7 L 10.1 88.5 L 15.2 83.4 L 20.3 78.3 L 25.4 73.2 L 30.4 68.2 L 35.3 63.2 L 40.0 58.2 L 44.5 53.1 L 48.8 48.1 L 52.7 43.1 A 3.5 3.5 0 0 0 47.2 38.8 Z"/>
     <!-- 2 face outline (pointed chin) -->
     <path data-part="face" d="M -30 -54 C -28 -40 -14 -30 0 -28 C 14 -30 28 -40 30 -54"/>
     <!-- 3 visible eye closed-happy, blush, little smile -->
-    <path data-part="eyes" d="M 6 -58 Q 13 -66 20 -58"/>
-    <path data-part="eyes" d="M 8 -47 L 12 -51"/>
-    <path data-part="eyes" d="M 15 -47 L 19 -51"/>
-    <path data-part="mouth" d="M -6 -40 Q 0 -36 6 -40"/>
-    <!-- 4 character: bob with a lock over one eye, high pointed collar -->
-    <path data-part="hair" d="M -34 -40 C -46 -66 -34 -98 0 -98 C 34 -98 46 -66 34 -40"/>
-    <path data-part="hair" d="M 32 -62 C 20 -74 0 -76 -10 -72 C -20 -68 -28 -58 -30 -44"/>
-    <path data-part="collar" d="M -38 -50 L -58 -66 L -50 -24"/>
-    <path data-part="collar" d="M 38 -50 L 58 -66 L 50 -24"/>
-    <!-- 5 sleeves to the hands; Osty's wrist held in her left hand -->
+    <path data-part="eyes" d="M 6 -62 Q 15 -72 24 -62"/>
+    <path data-part="eyes" d="M 10 -46 L 15 -51"/>
+    <path data-part="eyes" d="M 19 -46 L 24 -51"/>
+    <path data-part="mouth" d="M -8 -40 Q -2 -36 4 -40"/>
+    <!-- 4 character: bob with pointed ends, a lock over one eye, high pointed collar -->
+    <path data-part="hair" d="M -28 -48 L -38 -40 C -50 -68 -38 -100 0 -100 C 38 -100 50 -68 38 -40 L 28 -48"/>
+    <path data-part="hair" d="M 32 -70 C 18 -82 -6 -82 -16 -74 C -22 -68 -24 -60 -22 -48 C -26 -54 -30 -58 -32 -64"/>
+    <path data-part="collar" d="M -40 -52 L -60 -68 L -50 -24"/>
+    <path data-part="collar" d="M 40 -52 L 60 -68 L 50 -24"/>
+    <!-- 5 her sleeve to her hand; Osty's two wrist bones raised outward (balances her sleeve) -->
     <path data-part="arm" d="M -50 -24 C -70 -20 -88 0 -90 26 C -86 34 -76 34 -62 28"/>
-    <path data-part="arm" d="M 50 -24 C 70 -20 88 0 90 26 C 88 32 82 34 76 32"/>
-    <path data-part="osty" d="M 62 14 L 82 30 M 58 26 L 74 40"/>
-    <path data-part="arm" d="M 70 22 C 66 30 70 40 78 42 C 84 42 88 36 86 28"/>
+    <path data-part="osty" d="M 72.9 19.2 L 81.3 12.9 L 89.7 6.6 A 3.5 3.5 0 0 0 85.5 1.0 L 77.1 7.3 L 68.7 13.6 A 3.5 3.5 0 0 0 72.9 19.2 Z"/>
+    <path data-part="osty" d="M 78.9 27.2 L 87.3 20.9 L 95.7 14.6 A 3.5 3.5 0 0 0 91.5 9.0 L 83.1 15.3 L 74.7 21.6 A 3.5 3.5 0 0 0 78.9 27.2 Z"/>
   </g>
 </svg>

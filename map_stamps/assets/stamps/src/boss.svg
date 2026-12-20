@@ -35,6 +35,5 @@
     <path data-part="arms" d="M -44 58 C -48 66 -42 72 -34 72 L 30 66"/>
     <path data-part="arms" d="M 30 46 Q 34 38 40 44 Q 44 38 48 46"/>
     <path data-part="body" d="M -38 72 L -50 96 Q 0 102 50 96 L 42 62"/>
-    <path data-part="body" d="M 0 72 V 98"/>
   </g>
 </svg>

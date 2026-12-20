@@ -108,6 +108,15 @@ class CommittedStamps(unittest.TestCase):
                 self.assertGreater(opaque, 256 * 256 // 50, "the line drawing is present")
 
 
+class Provenance(unittest.TestCase):
+    def test_heart_bones_come_from_the_helper(self):
+        import geometry_helpers
+
+        svg = (STAMP_DIR / "src" / "heart.svg").read_text(encoding="utf-8")
+        for d in geometry_helpers.heart_osty():
+            self.assertIn(f'd="{d}"', svg)
+
+
 class Validator(unittest.TestCase):
     """The checker itself must catch contract violations."""
 
